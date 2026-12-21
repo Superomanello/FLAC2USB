@@ -1055,7 +1055,8 @@ class MainWindow(QMainWindow):
     # ------------------------------------------------------------ settings --
     def _apply_settings_to_ui(self) -> None:
         s = self.settings
-        if s.library_root and Path(s.library_root).is_dir():
+        if s.library_root.strip():
+            # Показываем сохранённую папку библиотеки, даже если диск сейчас недоступен
             self.lib_path_edit.setText(s.library_root)
             self.lib_path_edit.setCursorPosition(0)
         mode_idx = self.mode_combo.findData(s.audio_mode)
@@ -2128,6 +2129,8 @@ class MainWindow(QMainWindow):
         if self._folder_running:
             pass
         # Сохраняем настройки
+        self.settings.library_root = (self.lib_path_edit.text().strip()
+                                      or self.settings.library_root.strip())
         self.settings.window_width = max(1120, self.width())
         self.settings.window_height = max(720, self.height())
         self.settings.audio_mode = self.mode_combo.currentData() or "lpcm"

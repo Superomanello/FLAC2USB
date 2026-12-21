@@ -33,8 +33,13 @@ def resource_path(*parts: str) -> Path:
 
 
 def user_data_dir() -> Path:
-    base = os.environ.get("LOCALAPPDATA") or os.environ.get("APPDATA") or str(Path.home())
-    p = Path(base) / "FLAC2USB"
+    # Переопределение папки данных (используется диагностикой/тестами, чтобы не затирать настройки пользователя)
+    override = os.environ.get("FLAC2USB_DATA_DIR", "").strip()
+    if override:
+        p = Path(override)
+    else:
+        base = os.environ.get("LOCALAPPDATA") or os.environ.get("APPDATA") or str(Path.home())
+        p = Path(base) / "FLAC2USB"
     p.mkdir(parents=True, exist_ok=True)
     return p
 

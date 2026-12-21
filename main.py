@@ -134,13 +134,16 @@ def _gui_smoke(argv: list) -> int:
         os.environ["QT_QPA_PLATFORM"] = "offscreen"
         if os.name == "nt" and Path(r"C:\Windows\Fonts").is_dir():
             os.environ.setdefault("QT_QPA_FONTDIR", r"C:\Windows\Fonts")
+        # Изолируем данные диагностического запуска, чтобы --gui-smoke никогда не затирал
+        # настоящие settings.json и кэш библиотеки пользователя.
+        base = Path(png).with_suffix("")
+        os.environ["FLAC2USB_DATA_DIR"] = str(base / "data")
         from PySide6.QtCore import QTimer
         from PySide6.QtWidgets import QApplication
         from app.gui import MainWindow
         from app.settings import Settings
         from app.style import QSS
 
-        base = Path(png).with_suffix("")
         app = QApplication([])
         app.setStyle("Fusion")
         app.setStyleSheet(QSS)
