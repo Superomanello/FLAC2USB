@@ -1,0 +1,7 @@
+# Зависимости FLAC2USB (Python 3.11+; проверено на Python 3.14, Windows 10/11 x64)
+PySide6>=6.7          # графический интерфейс (Qt 6, LGPL)
+Pillow>=10.0          # отрисовка кадра с обложкой и текстом
+mutagen>=1.47         # чтение тегов FLAC, STREAMINFO, MD5, встроенных обложек
+
+# Только для сборки EXE (scripts\build.bat):
+pyinstaller>=6.10

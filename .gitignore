@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Environments
+.venv/
+venv/
+env/
+
+# PyInstaller
+build/
+dist/
+*.spec.bak
+
+# Bundled FFmpeg binaries (download separately — see README)
+tools/ffmpeg/*.exe
+tools/ffmpeg/*.dll
+
+# Local runtime files
+*.log
+*.part
+*.tmp
+last_build.json
+library_cache.json
+settings.json
+Thumbs.db
+desktop.ini
